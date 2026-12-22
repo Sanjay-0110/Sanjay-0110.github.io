@@ -27,7 +27,8 @@ Personal portfolio site built with Next.js, React 19, TypeScript, and Tailwind C
 │   ├── Nav.tsx
 │   ├── Footer.tsx
 │   ├── ThemeToggle.tsx
-│   └── SkillRadar.tsx      # Skill map on the home page
+│   ├── Skills.tsx          # Skill list on the home page
+│   └── ProjectExplorer.tsx # File explorer on the projects page
 ├── data/
 │   ├── siteData.ts         # ← Edit all content here
 │   └── blogPosts.ts        # Blog post list (title, date, tags, external link)
@@ -64,7 +65,7 @@ Open [http://localhost:3000](http://localhost:3000).
 **All main content** lives in `data/siteData.ts`:
 - `profile` — name, role, bio, email, location
 - `experience` — work history entries
-- `projects` — project cards
+- `projects` — project entries (`featured: true` pins one at the top)
 - `principles` — working principles list
 - `social` — links to GitHub, LinkedIn, etc.
 

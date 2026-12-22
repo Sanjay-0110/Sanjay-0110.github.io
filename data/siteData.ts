@@ -66,92 +66,119 @@ export const experience = [
   },
 ];
 
-export const projects = [
+// Projects page (file explorer). `featured: true` pins a project in the
+// featured/ folder; the rest go in more/. Order here is the order on the page,
+// and the first featured project is the one open by default.
+export type Project = {
+  id: string; // used by the skill links on the home page, e.g. /projects#proj-3
+  title: string;
+  category: string;
+  highlight: { value: string; caption: string }; // the big green result
+  summary: string;
+  tags: string[];
+  image: string;
+  imageAlt: string;
+  imageFit?: "cover"; // for photos; charts are shown whole by default
+  featured: boolean;
+  caseStudyUrl?: string;
+  githubUrl?: string;
+  downloadUrl?: string;
+  liveUrl?: string;
+};
+
+export const projects: Project[] = [
   {
     id: "proj-dissertation",
-    title: "Domain-Robust Polyp Detection (MSc Dissertation)",
+    title: "Domain-Robust Polyp Detection",
+    category: "computer vision",
+    highlight: { value: "−45%", caption: "Dice score lost on an unseen hospital" },
     summary:
-      "Investigates why polyp-segmentation models fail on colonoscopy images from other hospitals. Trained a compact 860K-parameter model on Kvasir-SEG only and tested it with no fine-tuning: Dice fell from 0.72 in-domain to 0.40 on CVC-ClinicDB (−45%). A Shades-of-Gray colour normaliser barely changed that drop (−45.2% vs −45.8% without it), so the hypothesis that scanner colour and lighting cause the gap was not supported. Compressing only the middle encoder layers, rather than all layers equally, gave a smaller cross-domain drop on both external datasets (CVC-ClinicDB −41.5% vs −43.6%, ETIS-Larib −62.7% vs −65.1%).",
-    tags: ["Python", "PyTorch", "Segmentation", "Domain Shift", "Medical Imaging", "HPC"],
-    githubUrl: "https://github.com/Sanjay-0110/Final-Dissertation",
-    liveUrl: "",
-    caseStudyUrl: "/research/polyp-detection",
+      "Why does a polyp-detection model fail at a new hospital? For my MSc dissertation I tested whether scanner colour was the cause, but correcting it barely helped. Compressing only the middle layers held up better.",
+    tags: ["PyTorch", "Segmentation", "HPC"],
     image: "/projects/proj-dissertation.webp",
     imageAlt: "Bar chart: Dice falls from 0.72 on Kvasir-SEG to 0.40 on unseen CVC-ClinicDB, with almost no change from the colour normaliser",
     featured: true,
-  },
-  {
-    id: "proj-1",
-    title: "Traffic Flow Optimization using LSTM",
-    summary:
-      "Forecasts hourly traffic volume on the Minneapolis–St. Paul corridor with an LSTM trained on historical, weather, and time features, reaching an RMSE of 12.4 and 21% lower error than an ARIMA baseline. Served through a Streamlit app with an interactive route map.",
-    tags: ["Python", "LSTM", "TensorFlow", "Time Series", "Streamlit", "Pandas"],
-    githubUrl: "https://github.com/Sanjay-0110/Traffic_Prediction_Project",
-    liveUrl: "",
-    image: "/projects/proj-1.webp",
-    imageAlt: "Line chart of actual vs predicted traffic volume over time",
-    featured: true,
+    caseStudyUrl: "/research/polyp-detection",
+    githubUrl: "https://github.com/Sanjay-0110/Final-Dissertation",
   },
   {
     id: "proj-10",
-    title: "Global Retail Price Analysis (Excel)",
+    title: "Global Retail Price Analysis",
+    category: "data analysis",
+    highlight: { value: "2,000 prices", caption: "cleaned across 20 currencies" },
     summary:
-      "Cleans, models and reports on 2,000 crowdsourced grocery prices from Open Food Facts' Open Prices, recorded in 20 currencies (Feb–Oct 2026). Profiling found 14 data issues, logged with live row counts, including mislabelled source columns: the store column held contributor usernames and the city column held store names, so both were remapped before analysis. Converts every price to USD from an assumptions sheet, summarises by currency, store and month with formulas only (no pivots), and presents it in a dashboard with a currency selector.",
-    tags: ["Excel", "Data Cleaning", "Excel Tables", "COUNTIFS / AVERAGEIFS", "Dashboards"],
-    githubUrl: "",
-    liveUrl: "",
-    downloadUrl: "/files/retail-prices-excel-project.xlsx",
+      "Found and logged 14 data issues in crowdsourced grocery prices, then built a formula-only Excel dashboard.",
+    tags: ["Excel", "Data cleaning", "Dashboards"],
     image: "/projects/proj-10.webp",
     imageAlt: "Excel dashboard with KPI cards (2,000 records, average price $4.82), a currency selector, a monthly average price chart and a records-by-currency chart",
-    featured: false,
-  },
-  {
-    id: "proj-2",
-    title: "Stock Prices Prediction",
-    summary:
-      "Built a predictive model for S&P 500 stock prices using historical market data. Applied feature engineering on OHLCV data, experimented with regression and LSTM approaches, and evaluated performance using RMSE and directional accuracy metrics.",
-    tags: ["Python", "scikit-learn", "LSTM", "Pandas", "Matplotlib"],
-    githubUrl: "https://github.com/Sanjay-0110/StockMarket-Prediction",
-    liveUrl: "",
-    image: "/projects/proj-2.webp",
-    imageAlt: "S&P 500 closing price history used to train the model",
-    featured: false,
-  },
-  {
-    id: "proj-3",
-    title: "Number Plate Detection with Voice Output",
-    summary:
-      "Built a CNN-based number plate detection pipeline that identifies and extracts licence plates from images, then converts the recognised text to a voice output using a text-to-speech engine. Trained on annotated vehicle image datasets.",
-    tags: ["Python", "CNN", "OpenCV", "TensorFlow", "pyttsx3"],
-    githubUrl: "https://github.com/Sanjay-0110/mini_project",
-    liveUrl: "",
-    image: "/projects/proj-3.webp",
-    imageAlt: "Licence plate with each detected character outlined by a bounding box",
-    featured: false,
+    featured: true,
+    downloadUrl: "/files/retail-prices-excel-project.xlsx",
   },
   {
     id: "proj-8",
-    title: "FIFA World Cup 2026 Prediction",
+    title: "FIFA World Cup 2026 Simulator",
+    category: "simulation",
+    highlight: { value: "48 teams", caption: "simulated from groups to final" },
     summary:
-      "A Python-based World Cup simulation project that uses static ELO ratings and team attack/defense profiles to model match outcomes with Poisson score probabilities. It simulates group stage results and a full knockout bracket, then runs Monte Carlo trials to estimate each team’s chances of reaching rounds like R16, QF, SF, final, and winning the tournament.",
-    tags: ["Python", "Monte Carlo", "FIFA 2026", "sports analytics", "simulation"],
-    githubUrl: "https://github.com/Sanjay-0110/FIFA26",
-    liveUrl: "",
+      "Plays out the whole tournament thousands of times with ELO ratings and Poisson scores to estimate who wins.",
+    tags: ["Python", "Monte Carlo", "Poisson"],
     image: "/projects/proj-8.webp",
     imageAlt: "Aerial view of a football pitch (photo: Bence Balla-Schottner, Unsplash)",
+    imageFit: "cover",
     featured: true,
+    githubUrl: "https://github.com/Sanjay-0110/FIFA26",
+  },
+  {
+    id: "proj-1",
+    title: "Traffic Flow Forecasting",
+    category: "time series",
+    highlight: { value: "2 h ahead", caption: "forecast from a 6-hour window" },
+    summary:
+      "An LSTM that predicts hourly traffic between Minneapolis and St Paul from past volume, weather and time.",
+    tags: ["TensorFlow", "LSTM", "Streamlit"],
+    image: "/projects/proj-1.webp",
+    imageAlt: "Line chart of actual vs predicted traffic volume over time",
+    featured: false,
+    githubUrl: "https://github.com/Sanjay-0110/Traffic_Prediction_Project",
   },
   {
     id: "proj-9",
-    title: "Tamil Nadu 2026 Election Analysis",
+    title: "Tamil Nadu 2026 Election",
+    category: "data analysis",
+    highlight: { value: "234 seats", caption: "compared with the 2021 result" },
     summary:
-      "A Tamil Nadu election analysis project that scrapes 2026 ECI results and 2021 historical data, cleans vote/seat datasets, and supports exploratory analysis of party performance, vote share, and constituency-level trends.",
-    tags: ["Python", "Election", "Analytics"],
-    githubUrl: "https://github.com/Sanjay-0110/TN26-ELECTION",
-    liveUrl: "",
+      "Scraped official results to see which seats changed hands since 2021.",
+    tags: ["Python", "Web scraping", "Pandas"],
     image: "/projects/proj-9.webp",
     imageAlt: "Bar chart of seats won by TVK, broken down by the party that held each seat in 2021",
     featured: false,
+    githubUrl: "https://github.com/Sanjay-0110/TN26-ELECTION",
+  },
+  {
+    id: "proj-2",
+    title: "S&P 500 Direction Model",
+    category: "machine learning",
+    highlight: { value: "Up or down?", caption: "next-day S&P 500 direction" },
+    summary:
+      "A random forest that predicts market direction, scored on precision.",
+    tags: ["scikit-learn", "Random forest", "Pandas"],
+    image: "/projects/proj-2.webp",
+    imageAlt: "S&P 500 closing price history used to train the model",
+    featured: false,
+    githubUrl: "https://github.com/Sanjay-0110/StockMarket-Prediction",
+  },
+  {
+    id: "proj-3",
+    title: "Number Plate Reader",
+    category: "computer vision",
+    highlight: { value: "Image → voice", caption: "reads a licence plate aloud" },
+    summary:
+      "Finds the plate in a photo, reads the characters and speaks them.",
+    tags: ["OpenCV", "CNN", "TensorFlow"],
+    image: "/projects/proj-3.webp",
+    imageAlt: "Licence plate with each detected character outlined by a bounding box",
+    featured: false,
+    githubUrl: "https://github.com/Sanjay-0110/mini_project",
   },
 ];
 
