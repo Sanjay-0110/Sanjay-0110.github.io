@@ -13,7 +13,7 @@ export const profile = {
   cvUrl: "/cv.pdf",
   availableForWork: true,
   availability: "open to data scientist & ML roles · UK",
-  education: "MSc Data Science, University of Manchester (2025–2026)",
+  education: "MSc Data Science (Merit), University of Manchester (2025–2026)",
 };
 
 export const navigation = [
@@ -33,15 +33,42 @@ export const social = [
   { label: "Email", href: "mailto:sjai58066@gmail.com", icon: "mail", username: "sjai58066@gmail.com" },
 ];
 
+// Experience page (git history). Education is the main branch: the first entry
+// sits at the top, the others below the jobs. Each job is a branch.
+export const education = [
+  {
+    id: "edu-msc",
+    degree: "MSc Data Science",
+    school: "The University of Manchester",
+    period: "Sep 2025 – Sep 2026",
+    award: "Merit",
+    note: "",
+  },
+  {
+    id: "edu-be",
+    degree: "BE Computer Science",
+    school: "Panimalar Engineering College",
+    period: "Aug 2021 – May 2025",
+    award: "",
+    note: "CGPA 8.58 / 10",
+  },
+];
+
 export const experience = [
   {
-    id: "exp-1",
+    id: "exp-1", // used by the skill links on the home page
     company: "VCodez",
     role: "Data Scientist Intern",
     period: "Jan 2025 – Jul 2025",
+    duration: "7 months",
     location: "Remote",
     description:
-      "Built automated data ingestion, cleaning, and quality-validation pipelines in Airflow for 10M+ row climate-monitoring datasets, cutting 6+ hours of manual processing per sprint. Validated PyTorch and TensorFlow model outputs before they informed decisions, auditing for overfitting and data leakage. Built LSTM and ARIMA forecasting models on the validated pipelines, reaching 91% accuracy.",
+      "Built Airflow pipelines that ingest, clean and check climate data, then LSTM and ARIMA forecasts on top. Audited models for overfitting and data leakage before anyone relied on them.",
+    results: [
+      { value: "10M+", label: "rows of climate data" },
+      { value: "6+ hours", label: "saved every sprint" },
+      { value: "91%", label: "forecast accuracy" },
+    ],
     tags: ["Python", "Airflow", "PyTorch", "TensorFlow", "LSTM", "ARIMA"],
   },
   {
@@ -49,20 +76,32 @@ export const experience = [
     company: "PrepInsta",
     role: "Data Analytics Intern",
     period: "Jun 2024 – Oct 2024",
+    duration: "5 months",
     location: "Remote",
     description:
-      "Ran exploratory and statistical analysis on customer campaign-spend data to find data quality issues and inform feature engineering. Worked with a team of four on cross-validation strategy for imbalanced classification models, improving F1-score by 15%. Cut reporting turnaround by 25% with Python-based analysis and Tableau dashboards.",
-    tags: ["Python", "SQL", "Tableau", "EDA", "Machine Learning"],
+      "Analysed campaign-spend data to find quality issues, improved models trained on imbalanced classes, and sped up reporting with Python and Tableau.",
+    results: [
+      { value: "+15%", label: "F1-score" },
+      { value: "−25%", label: "reporting time" },
+      { value: "team of 4", label: "on model validation" },
+    ],
+    tags: ["Python", "SQL", "Tableau", "EDA"],
   },
   {
     id: "exp-3",
     company: "InternSavvy",
     role: "Data Analyst Intern",
     period: "Aug 2023 – Sep 2023",
+    duration: "2 months",
     location: "Remote",
     description:
-      "Analysed customer behaviour using large datasets to improve targeted marketing, contributing to a 15 % increase in campaign ROI. Built a school enrolment prediction model achieving 92 % accuracy. Developed Python and SQL dashboards that cut report preparation time by 20 %. Gained practical experience handling messy real-world data — dealing with missing values, class imbalance, and feature scaling — building strong intuition for data quality issues before modelling.",
-    tags: ["Python", "SQL", "Machine Learning", "Data Visualisation"],
+      "Studied customer behaviour to sharpen marketing, predicted school enrolment, and built Python and SQL dashboards.",
+    results: [
+      { value: "+15%", label: "campaign ROI" },
+      { value: "92%", label: "enrolment model accuracy" },
+      { value: "−20%", label: "report prep time" },
+    ],
+    tags: ["Python", "SQL", "Machine learning"],
   },
 ];
 
