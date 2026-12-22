@@ -76,9 +76,8 @@ export type Project = {
   highlight: { value: string; caption: string }; // the big green result
   summary: string;
   tags: string[];
-  image: string;
+  image: string; // 16:9, e.g. 1280×720
   imageAlt: string;
-  imageFit?: "cover"; // for photos; charts are shown whole by default
   featured: boolean;
   caseStudyUrl?: string;
   githubUrl?: string;
@@ -95,8 +94,8 @@ export const projects: Project[] = [
     summary:
       "Why does a polyp-detection model fail at a new hospital? For my MSc dissertation I tested whether scanner colour was the cause, but correcting it barely helped. Compressing only the middle layers held up better.",
     tags: ["PyTorch", "Segmentation", "HPC"],
-    image: "/projects/proj-dissertation.webp",
-    imageAlt: "Bar chart: Dice falls from 0.72 on Kvasir-SEG to 0.40 on unseen CVC-ClinicDB, with almost no change from the colour normaliser",
+    image: "/projects/cover-polyp.webp",
+    imageAlt: "Two endoscope views: the model scores 0.72 Dice on its training hospital and 0.40 on a new one",
     featured: true,
     caseStudyUrl: "/research/polyp-detection",
     githubUrl: "https://github.com/Sanjay-0110/Final-Dissertation",
@@ -109,8 +108,8 @@ export const projects: Project[] = [
     summary:
       "Found and logged 14 data issues in crowdsourced grocery prices, then built a formula-only Excel dashboard.",
     tags: ["Excel", "Data cleaning", "Dashboards"],
-    image: "/projects/proj-10.webp",
-    imageAlt: "Excel dashboard with KPI cards (2,000 records, average price $4.82), a currency selector, a monthly average price chart and a records-by-currency chart",
+    image: "/projects/cover-retail.webp",
+    imageAlt: "A grocery receipt counting 2,000 prices by currency, led by EUR with 994 and USD with 407",
     featured: true,
     downloadUrl: "/files/retail-prices-excel-project.xlsx",
   },
@@ -122,9 +121,8 @@ export const projects: Project[] = [
     summary:
       "Plays out the whole tournament thousands of times with ELO ratings and Poisson scores to estimate who wins.",
     tags: ["Python", "Monte Carlo", "Poisson"],
-    image: "/projects/proj-8.webp",
-    imageAlt: "Aerial view of a football pitch (photo: Bence Balla-Schottner, Unsplash)",
-    imageFit: "cover",
+    image: "/projects/cover-fifa.webp",
+    imageAlt: "A knockout bracket drawn on a football pitch, narrowing from 48 teams to one champion",
     featured: true,
     githubUrl: "https://github.com/Sanjay-0110/FIFA26",
   },
@@ -136,8 +134,8 @@ export const projects: Project[] = [
     summary:
       "An LSTM that predicts hourly traffic between Minneapolis and St Paul from past volume, weather and time.",
     tags: ["TensorFlow", "LSTM", "Streamlit"],
-    image: "/projects/proj-1.webp",
-    imageAlt: "Line chart of actual vs predicted traffic volume over time",
+    image: "/projects/cover-traffic.webp",
+    imageAlt: "Average hourly traffic: weekdays peak at 7 am and 4 pm, weekends rise to one broad midday peak",
     featured: false,
     githubUrl: "https://github.com/Sanjay-0110/Traffic_Prediction_Project",
   },
@@ -149,8 +147,8 @@ export const projects: Project[] = [
     summary:
       "Scraped official results to see which seats changed hands since 2021.",
     tags: ["Python", "Web scraping", "Pandas"],
-    image: "/projects/proj-9.webp",
-    imageAlt: "Bar chart of seats won by TVK, broken down by the party that held each seat in 2021",
+    image: "/projects/cover-election.webp",
+    imageAlt: "The 234 seats won in 2026, drawn as an assembly: TVK 108, DMK 59, AIADMK 47, others 20",
     featured: false,
     githubUrl: "https://github.com/Sanjay-0110/TN26-ELECTION",
   },
@@ -162,8 +160,8 @@ export const projects: Project[] = [
     summary:
       "A random forest that predicts market direction, scored on precision.",
     tags: ["scikit-learn", "Random forest", "Pandas"],
-    image: "/projects/proj-2.webp",
-    imageAlt: "S&P 500 closing price history used to train the model",
+    image: "/projects/cover-stocks.webp",
+    imageAlt: "Daily S&P 500 prices to 13 June 2024, with a question mark over the next day",
     featured: false,
     githubUrl: "https://github.com/Sanjay-0110/StockMarket-Prediction",
   },
@@ -175,8 +173,8 @@ export const projects: Project[] = [
     summary:
       "Finds the plate in a photo, reads the characters and speaks them.",
     tags: ["OpenCV", "CNN", "TensorFlow"],
-    image: "/projects/proj-3.webp",
-    imageAlt: "Licence plate with each detected character outlined by a bounding box",
+    image: "/projects/cover-plate.webp",
+    imageAlt: "A number plate with each character boxed, turned into a sound wave",
     featured: false,
     githubUrl: "https://github.com/Sanjay-0110/mini_project",
   },

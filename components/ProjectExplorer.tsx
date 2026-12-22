@@ -151,19 +151,18 @@ export default function ProjectExplorer() {
           box-shadow: inset 3px 0 var(--accent);
         }
         .px-item:focus-visible, .px a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-        .px-thumb { width: 96px; height: 54px; object-fit: cover; background: #fff; flex: none; }
+        .px-thumb { width: 96px; height: 54px; object-fit: cover; flex: none; }
         .px-value { display: block; font-size: 1rem; color: var(--accent); }
         .px-cat { font-size: 0.74rem; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
 
         .px-image {
           display: block;
           width: 100%;
-          height: 300px;
-          object-fit: contain;
-          background: #fff;
+          height: auto;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
           border-bottom: 1px solid var(--border);
         }
-        .px-image-cover { object-fit: cover; }
         .px-body { padding: 24px 28px 28px; }
         .px-kicker { font-size: 0.76rem; color: var(--accent); }
         .px-body h3 { font-size: 1.25rem; line-height: 1.35; margin: 4px 0 8px; }
@@ -193,7 +192,6 @@ export default function ProjectExplorer() {
         @media ${MOBILE} {
           .px-grid { display: block; }
           .px-preview { border-left: 0; border-top: 1px solid var(--border); }
-          .px-image { height: auto; aspect-ratio: 16 / 9; }
           .px-body { padding: 20px; }
           .px-item, .px-folder { padding-left: 16px; padding-right: 16px; }
         }
@@ -213,9 +211,9 @@ function Preview({ p, hidden }: { p: Project; hidden: boolean }) {
       <Image
         src={p.image}
         alt={p.imageAlt}
-        width={960}
-        height={540}
-        className={`px-image ${p.imageFit === "cover" ? "px-image-cover" : ""}`}
+        width={1280}
+        height={720}
+        className="px-image"
       />
       <div className="px-body">
         <p className="px-kicker">{p.featured ? `★ featured · ${p.category}` : p.category}</p>
