@@ -6,14 +6,13 @@ export const profile = {
   fullName: "Sanjay Keerthi",
   role: "Data Scientist",
   tagline: "Turning messy data into clear decisions.",
-  bio: "MSc Data Science (University of Manchester). I build forecasting and computer vision models, most recently studying why medical imaging models fail when moved between hospitals.",
+  bio: "I build forecasting and computer vision models. Most recently I studied why medical imaging models fail when they move between hospitals.",
   location: "Manchester, England",
   email: "sjai58066@gmail.com",
   avatarUrl: "/sanjay.jpg",
   cvUrl: "/cv.pdf",
   availableForWork: true,
   availability: "open to data scientist & ML roles · UK",
-  education: "MSc Data Science (Merit), University of Manchester (2025–2026)",
 };
 
 export const navigation = [
@@ -221,9 +220,11 @@ export const projects: Project[] = [
 
 // Skills shown on the home page. Each one points to where it was used:
 // `ref` is a project or experience id from above, `href` an external link.
+// The first `usedIn` entry is the one the home page links to. `short` is an optional
+// shorter name for the home page.
 // Only list a skill here if you can point to real work for it.
 export type SkillEvidence = { label: string; ref?: string; href?: string };
-export type Skill = { name: string; usedIn: SkillEvidence[] | string };
+export type Skill = { name: string; short?: string; usedIn: SkillEvidence[] | string };
 
 export const skills: { group: string; items: Skill[] }[] = [
   {
@@ -233,7 +234,7 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "TensorFlow / Keras", usedIn: [{ label: "traffic lstm", ref: "proj-1" }, { label: "number plate cnn", ref: "proj-3" }] },
       { name: "scikit-learn", usedIn: [{ label: "stock prices", ref: "proj-2" }, { label: "traffic lstm", ref: "proj-1" }] },
       { name: "Computer vision", usedIn: [{ label: "dissertation", ref: "proj-dissertation" }, { label: "number plate cnn", ref: "proj-3" }] },
-      { name: "Time-series forecasting", usedIn: [{ label: "traffic lstm", ref: "proj-1" }, { label: "vcodez", ref: "exp-1" }] },
+      { name: "Time-series forecasting", short: "Time series", usedIn: [{ label: "traffic lstm", ref: "proj-1" }, { label: "vcodez", ref: "exp-1" }] },
     ],
   },
   {
@@ -243,15 +244,15 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "SQL", usedIn: [{ label: "prepinsta", ref: "exp-2" }, { label: "internsavvy", ref: "exp-3" }] },
       { name: "Pandas / NumPy", usedIn: [{ label: "traffic lstm", ref: "proj-1" }, { label: "stock prices", ref: "proj-2" }] },
       { name: "Airflow", usedIn: [{ label: "vcodez", ref: "exp-1" }] },
-      { name: "Excel (Tables, COUNTIFS, dashboards)", usedIn: [{ label: "retail prices", ref: "proj-10" }] },
+      { name: "Excel (Tables, COUNTIFS, dashboards)", short: "Excel", usedIn: [{ label: "retail prices", ref: "proj-10" }] },
     ],
   },
   {
     group: "stats & methods",
     items: [
       { name: "Monte Carlo simulation", usedIn: [{ label: "fifa 26", ref: "proj-8" }, { label: "blog post", href: "https://medium.com/@sanjaykeerthi1415/from-casino-to-code-understanding-monte-carlo-simulation-in-python-70328151ae47" }] },
-      { name: "Model validation & leakage checks", usedIn: [{ label: "dissertation", ref: "proj-dissertation" }, { label: "vcodez", ref: "exp-1" }, { label: "prepinsta", ref: "exp-2" }] },
-      { name: "Imbalanced classification", usedIn: [{ label: "prepinsta", ref: "exp-2" }, { label: "internsavvy", ref: "exp-3" }] },
+      { name: "Model validation & leakage checks", short: "Model validation", usedIn: [{ label: "dissertation", ref: "proj-dissertation" }, { label: "vcodez", ref: "exp-1" }, { label: "prepinsta", ref: "exp-2" }] },
+      { name: "Imbalanced classification", short: "Imbalanced classes", usedIn: [{ label: "prepinsta", ref: "exp-2" }, { label: "internsavvy", ref: "exp-3" }] },
     ],
   },
 ];
