@@ -305,5 +305,5 @@ export const principles = [
 
 export const blogMeta = {
   description:
-    "Occasional writing on machine learning, data engineering, and working with uncertainty.",
+    "Data science explained simply, and a few personal essays.",
 };
