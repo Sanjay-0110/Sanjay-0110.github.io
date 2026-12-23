@@ -21,8 +21,13 @@ export const navigation = [
   { label: "projects", href: "/projects" },
   { label: "research", href: "/research" },
   { label: "blog", href: "/blog" },
-  { label: "principles", href: "/principles" },
-  { label: "contact", href: "/contact" },
+  // Hidden for now. To bring it back, uncomment this line and remove `robots`
+  // from app/principles/page.tsx.
+  // { label: "principles", href: "/principles" },
+  // Jumps to the contact box on the home page. The old /contact page still exists
+  // but is hidden: to use it again, change this to "/contact" and remove `robots`
+  // from app/contact/page.tsx.
+  { label: "contact", href: "/#contact" },
 ];
 
 export const social = [

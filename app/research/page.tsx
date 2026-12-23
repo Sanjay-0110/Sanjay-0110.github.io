@@ -21,10 +21,10 @@ export default function ResearchPage() {
 
         <Link href="/research/polyp-detection" className="card research-card">
           <Image
-            src="/projects/proj-dissertation.webp"
-            alt="Bar chart: Dice falls from 0.72 on Kvasir-SEG to 0.40 on unseen CVC-ClinicDB"
-            width={960}
-            height={540}
+            src="/projects/cover-polyp.webp"
+            alt="Two endoscope views: the model scores 0.72 Dice on its training hospital and 0.40 on a new one"
+            width={1280}
+            height={720}
             className="project-thumb"
           />
           <p className="label" style={{ margin: "14px 0 8px" }}>msc dissertation · 2025–2026</p>

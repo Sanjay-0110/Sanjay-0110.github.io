@@ -150,6 +150,8 @@ export default function Nav() {
               <Link
                 key={item.href}
                 href={item.href}
+                // Also covers /#contact on the home page, where the route does not change
+                onClick={() => setMenuOpen(false)}
                 style={{
                   fontFamily: "var(--font-mono)",
                   fontSize: "1.2rem",

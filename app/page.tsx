@@ -86,20 +86,21 @@ export default function HomePage() {
       <Skills />
 
       {/* ── Contact ── */}
-      {profile.availableForWork && (
-        <section className="home-hire">
-          <div>
-            <h2>Hiring for a data role?</h2>
+      <section id="contact" className="home-hire">
+        <div>
+          <h2>{profile.availableForWork ? "Hiring for a data role?" : "Get in touch"}</h2>
+          {profile.availableForWork && (
             <p>I am in {profile.location.split(",")[0]} and open to work across the UK.</p>
-          </div>
-          <div className="home-actions">
-            <a className="home-btn home-btn-main" href={`mailto:${profile.email}`}>email me →</a>
-            {linkedin && (
-              <a className="home-btn" href={linkedin.href} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-            )}
-          </div>
-        </section>
-      )}
+          )}
+          <a className="home-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+        <div className="home-actions">
+          <a className="home-btn home-btn-main" href={`mailto:${profile.email}`}>email me →</a>
+          {linkedin && (
+            <a className="home-btn" href={linkedin.href} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+          )}
+        </div>
+      </section>
 
       <style>{`
         .home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; padding-top: 56px; padding-bottom: 32px; }
@@ -178,6 +179,8 @@ export default function HomePage() {
         }
         .home-hire h2 { font-size: 1.2rem; }
         .home-hire p { margin-top: 4px; color: var(--text-secondary); }
+        .home-email { display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 500; color: var(--accent); }
+        .home-email:hover { text-decoration: underline; }
 
         @media (max-width: 860px) {
           .home { gap: 48px; padding-top: 28px; }

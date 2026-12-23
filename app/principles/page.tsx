@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { principles } from "@/data/siteData";
 
-export const metadata: Metadata = { title: "Principles" };
+// Hidden for now: not in the menu (see `navigation` in siteData) or search results.
+export const metadata: Metadata = { title: "Principles", robots: { index: false } };
 
 export default function PrinciplesPage() {
   return (

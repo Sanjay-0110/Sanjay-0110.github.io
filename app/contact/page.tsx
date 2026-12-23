@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { profile, social } from "@/data/siteData";
 
-export const metadata: Metadata = { title: "Contact" };
+// Hidden for now: the menu links to the contact box on the home page instead.
+export const metadata: Metadata = { title: "Contact", robots: { index: false } };
 
 export default function ContactPage() {
   return (
